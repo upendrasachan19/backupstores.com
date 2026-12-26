@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BackupStores — Flat-rate Shopify store backups + bulk &amp; AI-edit change alerts</title>
+<meta name="description" content="Flat-rate Shopify store backups at $19/mo with unlimited orders, plus change alerts for bulk CSV, app, and AI edits. Early access: the first 10 founding merchants lock in $12/mo.">
+<meta name="theme-color" content="#0f172a">
+<meta property="og:title" content="BackupStores — Flat-rate Shopify store backups">
+<meta property="og:description" content="One flat price, unlimited orders. Daily backups plus alerts when bulk or AI edits change your store. Founding merchants lock in $12/mo.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://backupstores.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f172a'/%3E%3Cpath d='M9 8h14v4H9zM9 14h14v4H9zM9 20h14v4H9z' fill='%2310b981'/%3E%3Ccircle cx='20' cy='10' r='1.2' fill='%230f172a'/%3E%3Ccircle cx='20' cy='16' r='1.2' fill='%230f172a'/%3E%3Ccircle cx='20' cy='22' r='1.2' fill='%230f172a'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --slate-900:#0f172a; --slate-800:#1e293b; --slate-700:#334155; --slate-600:#475569;
+    --slate-500:#64748b; --slate-300:#cbd5e1; --slate-200:#e2e8f0; --slate-100:#f1f5f9; --slate-50:#f8fafc;
+    --emerald-700:#047857; --emerald-600:#059669; --emerald-500:#10b981; --emerald-100:#d1fae5; --emerald-50:#ecfdf5;
+    --radius:12px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
+  body{margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:var(--slate-800); background:#fff; line-height:1.6; font-size:16px}
+  a{color:var(--emerald-700)}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 20px}
+  h1,h2,h3{color:var(--slate-900); line-height:1.2; letter-spacing:-0.02em; margin:0 0 12px}
+  h1{font-size:clamp(2rem,5vw,3.1rem); font-weight:800}
+  h2{font-size:clamp(1.5rem,3.2vw,2.1rem); font-weight:750}
+  h3{font-size:1.1rem; font-weight:700}
+  p{margin:0 0 14px}
+  .muted{color:var(--slate-600)}
+  .eyebrow{display:inline-block; font-size:.78rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--emerald-700); background:var(--emerald-50); border:1px solid var(--emerald-100); padding:4px 10px; border-radius:999px; margin-bottom:16px}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; font-weight:650; font-size:.95rem; padding:11px 18px; border-radius:9px; text-decoration:none; border:1px solid transparent; cursor:pointer; transition:background .15s,border-color .15s}
+  .btn-primary{background:var(--emerald-700); color:#fff}
+  .btn-primary:hover{background:#065f46}
+  .btn-primary[disabled]{opacity:.65; cursor:progress}
+  .btn-ghost{background:#fff; color:var(--slate-800); border-color:var(--slate-300)}
+  .btn-ghost:hover{border-color:var(--slate-500)}
+  .btn-block{width:100%}
+
+  /* Header */
+  header{position:sticky; top:0; z-index:10; background:rgba(255,255,255,.92); backdrop-filter:saturate(180%) blur(8px); border-bottom:1px solid var(--slate-200)}
+  .nav{display:flex; align-items:center; justify-content:space-between; height:64px; gap:16px}
+  .brand{display:flex; align-items:center; gap:10px; font-weight:800; font-size:1.1rem; color:var(--slate-900); text-decoration:none; letter-spacing:-0.02em}
+  .brand svg{display:block}
+  .nav-links{display:flex; align-items:center; gap:22px}
+  .nav-links a.link{color:var(--slate-600); text-decoration:none; font-size:.93rem; font-weight:550}
+  .nav-links a.link:hover{color:var(--slate-900)}
+  .nav .btn{padding:8px 14px; font-size:.9rem}
+  @media (max-width:720px){ .nav-links a.link{display:none} }
+
+  /* Hero */
+  .hero{padding:72px 0 56px; background:linear-gradient(#fff, var(--slate-50)); border-bottom:1px solid var(--slate-200)}
+  .hero-grid{display:grid; grid-template-columns:1.15fr .85fr; gap:48px; align-items:center}
+  .hero p.lead{font-size:1.15rem; color:var(--slate-600); max-width:36em}
+  .hero-cta{display:flex; flex-wrap:wrap; gap:12px; margin-top:24px}
+  .hero-note{margin-top:14px; font-size:.88rem; color:var(--slate-500)}
+  .accent{color:var(--emerald-700)}
+  @media (max-width:860px){ .hero{padding:48px 0 40px} .hero-grid{grid-template-columns:1fr; gap:32px} }
+
+  /* Mock diff panel */
+  .panel{background:#fff; border:1px solid var(--slate-200); border-radius:var(--radius); box-shadow:0 10px 30px -18px rgba(15,23,42,.35); overflow:hidden; font-size:.86rem}
+  .panel-head{display:flex; justify-content:space-between; align-items:center; padding:10px 14px; background:var(--slate-900); color:#e2e8f0; font-weight:600}
+  .panel-head .tag{font-size:.72rem; font-weight:700; color:#6ee7b7; border:1px solid #065f46; padding:2px 8px; border-radius:999px}
+  .panel-body{padding:6px 0; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .row{display:grid; grid-template-columns:22px 1fr auto; gap:8px; padding:7px 14px; border-bottom:1px solid var(--slate-100); color:var(--slate-700)}
+  .row:last-child{border-bottom:0}
+  .row .k{color:var(--slate-500)}
+  .chg{background:#fff7ed}
+  .chg .m{color:#c2410c; font-weight:700}
+  .ok .m{color:var(--emerald-600); font-weight:700}
+  .panel-foot{padding:10px 14px; background:var(--slate-50); border-top:1px solid var(--slate-200); color:var(--slate-500); font-size:.78rem}
+
+  /* Sections */
+  section{padding:64px 0}
+  .section-head{max-width:680px; margin-bottom:32px}
+  .section-head p{color:var(--slate-600); font-size:1.05rem}
+  .alt{background:var(--slate-50); border-top:1px solid var(--slate-200); border-bottom:1px solid var(--slate-200)}
+
+  /* Steps */
+  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:20px}
+  .step{background:#fff; border:1px solid var(--slate-200); border-radius:var(--radius); padding:22px}
+  .step .num{display:inline-flex; width:30px; height:30px; align-items:center; justify-content:center; border-radius:8px; background:var(--emerald-50); color:var(--emerald-700); font-weight:800; margin-bottom:12px; border:1px solid var(--emerald-100)}
+  .step p{color:var(--slate-600); margin:0; font-size:.95rem}
+  @media (max-width:800px){ .steps{grid-template-columns:1fr} }
+
+  /* Comparison table */
+  .table-wrap{overflow-x:auto; border:1px solid var(--slate-200); border-radius:var(--radius); background:#fff}
+  table{width:100%; border-collapse:collapse; min-width:620px; font-size:.95rem}
+  th,td{text-align:left; padding:14px 16px; border-bottom:1px solid var(--slate-200); vertical-align:top}
+  thead th{background:var(--slate-50); color:var(--slate-900); font-size:.9rem}
+  thead th.us{background:var(--emerald-50); color:var(--emerald-700)}
+  tbody th{font-weight:600; color:var(--slate-800); width:30%}
+  tbody tr:last-child th, tbody tr:last-child td{border-bottom:0}
+  td.us{background:#f6fefb}
+  .yes{color:var(--emerald-700); font-weight:700}
+  .no{color:var(--slate-500)}
+  .fine{margin-top:12px; font-size:.82rem; color:var(--slate-500)}
+
+  /* Pricing */
+  .plans{display:grid; grid-template-columns:repeat(3,1fr); gap:20px; align-items:stretch}
+  .plan{background:#fff; border:1px solid var(--slate-200); border-radius:var(--radius); padding:24px; display:flex; flex-direction:column}
+  .plan .price{font-size:2.1rem; font-weight:800; color:var(--slate-900); letter-spacing:-0.02em}
+  .plan .price small{font-size:.95rem; font-weight:550; color:var(--slate-500); letter-spacing:0}
+  .plan ul{list-style:none; padding:0; margin:14px 0 0; color:var(--slate-700); font-size:.94rem}
+  .plan li{padding:6px 0 6px 26px; position:relative}
+  .plan li::before{content:""; position:absolute; left:0; top:12px; width:14px; height:8px; border-left:2px solid var(--emerald-600); border-bottom:2px solid var(--emerald-600); transform:rotate(-45deg)}
+  .plan .who{color:var(--slate-500); font-size:.88rem; margin:0}
+  @media (max-width:860px){ .plans{grid-template-columns:1fr} }
+
+  .founding{margin-top:28px; display:grid; grid-template-columns:1.1fr .9fr; gap:28px; background:var(--slate-900); color:#e2e8f0; border-radius:16px; padding:32px}
+  .founding h2,.founding h3{color:#fff}
+  .founding .eyebrow{background:rgba(16,185,129,.12); border-color:rgba(16,185,129,.35); color:#6ee7b7}
+  .founding p{color:#cbd5e1}
+  .founding .big{font-size:2.4rem; font-weight:800; color:#fff; letter-spacing:-0.02em}
+  .founding .big span{color:#6ee7b7}
+  .founding ul{padding-left:18px; margin:10px 0 0; color:#cbd5e1}
+  .founding li{margin:6px 0}
+  @media (max-width:860px){ .founding{grid-template-columns:1fr; padding:24px} }
+
+  /* Form */
+  .form-card{background:#fff; color:var(--slate-800); border-radius:12px; padding:22px; border:1px solid var(--slate-200)}
+  label{display:block; font-weight:600; font-size:.88rem; color:var(--slate-800); margin:0 0 6px}
+  .field{margin-bottom:14px}
+  input[type=email], input[type=text], select{width:100%; font:inherit; font-size:.95rem; padding:10px 12px; border:1px solid var(--slate-300); border-radius:8px; background:#fff; color:var(--slate-900)}
+  input:focus, select:focus{outline:2px solid var(--emerald-500); outline-offset:1px; border-color:var(--emerald-500)}
+  .form-status{margin-top:12px; font-size:.92rem; padding:10px 12px; border-radius:8px; display:none}
+  .form-status.success{display:block; background:var(--emerald-50); color:#065f46; border:1px solid var(--emerald-100)}
+  .form-status.error{display:block; background:#fef2f2; color:#991b1b; border:1px solid #fecaca}
+  .direct{margin:12px 0 0; font-size:.88rem; color:var(--slate-600); text-align:center}
+  .hp{position:absolute; left:-9999px; opacity:0}
+
+  /* Trust */
+  .trust{display:grid; grid-template-columns:repeat(3,1fr); gap:20px}
+  .trust div{border-left:3px solid var(--emerald-500); padding-left:14px}
+  .trust p{margin:0; color:var(--slate-600); font-size:.94rem}
+  @media (max-width:800px){ .trust{grid-template-columns:1fr} }
+
+  footer{padding:32px 0; border-top:1px solid var(--slate-200); color:var(--slate-500); font-size:.88rem; text-align:center}
+  footer a{color:var(--slate-600)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="BackupStores home">
+      <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f172a"/><path d="M9 8h14v4H9zM9 14h14v4H9zM9 20h14v4H9z" fill="#10b981"/><circle cx="20" cy="10" r="1.2" fill="#0f172a"/><circle cx="20" cy="16" r="1.2" fill="#0f172a"/><circle cx="20" cy="22" r="1.2" fill="#0f172a"/></svg>
+      BackupStores
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a class="link" href="#how">How it works</a>
+      <a class="link" href="#pricing">Pricing</a>
+      <a class="link" href="#founding">Founding offer</a>
+      <a class="btn btn-primary" href="#founding">Claim Founding Spot</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Early access · Founding Merchant offer</span>
+        <h1>Flat-rate Shopify store backups.<br><span class="accent">Bulk &amp; AI-edit change alerts.</span></h1>
+        <p class="lead">One flat <strong>$19/mo with unlimited orders</strong>, instead of backup bills that climb toward $99/mo as your order volume grows. And when a bulk CSV import, an app script, or an AI editing tool quietly changes your products or theme, you get a diff and an alert instead of finding out weeks later.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#founding">Claim Founding Spot — $12/mo</a>
+          <a class="btn btn-ghost" href="#compare">See the comparison</a>
+        </div>
+        <p class="hero-note">Pre-launch. The first 10 stores lock in founding pricing, 100% refundable if we're not live within 30 days.</p>
+      </div>
+      <div class="panel" role="img" aria-label="Illustration of a change alert showing products modified by a bulk CSV import">
+        <div class="panel-head"><span>Change alert · example</span><span class="tag">Bulk CSV import</span></div>
+        <div class="panel-body">
+          <div class="row chg"><span class="m">~</span><span>Linen Shirt — price <span class="k">$48.00 → $4.80</span></span><span class="k">product</span></div>
+          <div class="row chg"><span class="m">~</span><span>Indigo Kurta — status <span class="k">active → draft</span></span><span class="k">product</span></div>
+          <div class="row chg"><span class="m">−</span><span>Summer collection — <span class="k">12 products removed</span></span><span class="k">collection</span></div>
+          <div class="row chg"><span class="m">~</span><span>theme.liquid — <span class="k">custom snippet overwritten</span></span><span class="k">theme</span></div>
+          <div class="row ok"><span class="m">✓</span><span>Daily snapshot <span class="k">02:00 UTC · complete</span></span><span class="k">backup</span></div>
+        </div>
+        <div class="panel-foot">Illustration only. Restore to the snapshot taken before the change.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">How it works</span>
+        <h2>Backups you can trust, and a heads-up when something changes your store</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><h3>Daily automated snapshots</h3><p>Products, variants, themes, collections, metafields, pages and blogs are snapshotted every day, at the same flat price no matter how many orders you take.</p></div>
+        <div class="step"><div class="num">2</div><h3>Change diffs &amp; alerts</h3><p>When a bulk CSV import, an app, or an AI tool edits a lot of your catalog or theme at once, you get a before/after diff and an alert.</p></div>
+        <div class="step"><div class="num">3</div><h3>One-click restore</h3><p>Roll a product, a theme, or a whole bulk change back to an earlier snapshot. Export your backups whenever you want.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="compare" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Comparison</span>
+        <h2>BackupStores vs. order-tiered backup apps</h2>
+        <p>Many popular backup apps price by order volume, so the bill grows as your store grows. BackupStores is built around a flat price and visibility into bulk changes.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Feature</th><th scope="col" class="us">BackupStores</th><th scope="col">Order-tiered backup apps</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Pricing</th><td class="us"><span class="yes">Flat $19/mo</span>, regardless of order volume</td><td class="no">Tiered by orders; can rise toward $99/mo as volume grows</td></tr>
+            <tr><th scope="row">Daily automated snapshots</th><td class="us"><span class="yes">Yes</span> — products, themes, collections, metafields, pages</td><td>Yes, on most plans</td></tr>
+            <tr><th scope="row">Real-time change diffs &amp; alerts for bulk / AI edits</th><td class="us"><span class="yes">Yes</span> — on Backup + Change Audit</td><td class="no">Typically not a core feature</td></tr>
+            <tr><th scope="row">One-click restore</th><td class="us"><span class="yes">Yes</span></td><td>Yes</td></tr>
+            <tr><th scope="row">Agency pricing</th><td class="us"><span class="yes">$49/mo</span> flat for up to 5 client stores</td><td class="no">Usually billed per store, per order tier</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fine">BackupStores is in early access and not yet on the Shopify App Store. Features listed describe what founding merchants are signing up for. Comparison describes the common order-tiered pricing model, not any single app.</p>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Pricing</span>
+        <h2>Simple, flat plans</h2>
+        <p>Planned launch pricing. Your order count never changes it.</p>
+      </div>
+      <div class="plans">
+        <div class="plan">
+          <h3>Flat Backup</h3>
+          <p class="who">For stores that want dependable daily backups.</p>
+          <div class="price">$19<small>/mo</small></div>
+          <ul>
+            <li>Unlimited orders</li>
+            <li>Daily automated backups of products, themes, collections, metafields, pages and blogs</li>
+            <li>One-click restore</li>
+            <li>Export your backups anytime</li>
+          </ul>
+        </div>
+        <div class="plan">
+          <h3>Backup + Change Audit</h3>
+          <p class="who">For stores that edit in bulk or use AI tools.</p>
+          <div class="price">$39<small>/mo</small></div>
+          <ul>
+            <li>Everything in Flat Backup</li>
+            <li>Real-time diff alerts when bulk CSVs, apps, or AI tools change your catalog or theme</li>
+            <li>Before/after diff and rollback of a bulk change</li>
+          </ul>
+        </div>
+        <div class="plan">
+          <h3>Agency</h3>
+          <p class="who">For agencies and freelancers managing client stores.</p>
+          <div class="price">$49<small>/mo</small></div>
+          <ul>
+            <li>Up to 5 client stores</li>
+            <li>Backup + Change Audit on every store</li>
+            <li>One dashboard</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="founding" id="founding">
+        <div>
+          <span class="eyebrow">Founding Merchant Offer · first 10 stores</span>
+          <h2>Lock in founding pricing before launch</h2>
+          <div class="big"><span>$12/mo</span> <small style="font-size:1rem; font-weight:500; color:#94a3b8">or $99/year upfront</small></div>
+          <ul>
+            <li>Founding price stays locked for as long as you stay subscribed.</li>
+            <li><strong style="color:#fff">100% refundable</strong> if BackupStores is not live within 30 days.</li>
+            <li>A direct say in what gets built first.</li>
+            <li>No payment is taken through this form. I'll reply personally with next steps.</li>
+          </ul>
+        </div>
+        <div class="form-card">
+          <h3>Claim your founding spot</h3>
+          <form id="lead-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+            <input type="hidden" name="access_key" value="0933e75f-8a9f-47cd-b9a8-b2b63cfeb387">
+            <input type="hidden" name="subject" value="New Founding Merchant lead — BackupStores.com">
+            <input type="hidden" name="from_name" value="BackupStores.com">
+            <input type="checkbox" name="botcheck" class="hp" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+            <div class="field">
+              <label for="email">Work email</label>
+              <input id="email" name="email" type="email" required autocomplete="email" placeholder="you@yourstore.com">
+            </div>
+            <div class="field">
+              <label for="store_url">Shopify store URL</label>
+              <input id="store_url" name="store_url" type="text" required placeholder="yourstore.com or yourstore.myshopify.com" autocomplete="url">
+            </div>
+            <div class="field">
+              <label for="main_pain">What's the main pain?</label>
+              <select id="main_pain" name="main_pain">
+                <option>Backup pricing jumping with order volume</option>
+                <option>Bulk CSV, app, or AI edits breaking products or themes</option>
+                <option>Managing backups across multiple client stores</option>
+                <option>Other / just exploring</option>
+              </select>
+            </div>
+            <button class="btn btn-primary btn-block" type="submit" id="submit-btn">Claim Founding Merchant Spot ($12/mo)</button>
+            <p class="direct">Prefer email? Write directly to <a href="mailto:upendra@backupstores.com">upendra@backupstores.com</a></p>
+            <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Trust</span>
+        <h2>Built to be easy to leave</h2>
+      </div>
+      <div class="trust">
+        <div><h3>Scoped access</h3><p>Only the Shopify permissions needed to read and restore your store data. The install screen will list every one.</p></div>
+        <div><h3>Encrypted storage</h3><p>Backups are stored encrypted.</p></div>
+        <div><h3>Your data, exportable</h3><p>Uninstall anytime and export your backups before you go.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Built by Upendra Sachan · <a href="mailto:upendra@backupstores.com">upendra@backupstores.com</a> · Independent tool, not affiliated with Shopify Inc.</div>
+</footer>
+
+<script>
+(function(){
+  var form = document.getElementById('lead-form');
+  var btn = document.getElementById('submit-btn');
+  var status = document.getElementById('form-status');
+  var label = btn.textContent;
+
+  function show(kind, msg){
+    status.className = 'form-status ' + kind;
+    status.textContent = msg;
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    status.className = 'form-status';
+    status.textContent = '';
+
+    var data = Object.fromEntries(new FormData(form).entries());
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data)
+    })
+    .then(function(res){ return res.json().then(function(j){ return { ok: res.ok, body: j }; }); })
+    .then(function(r){
+      if (r.ok && r.body && r.body.success) {
+        form.reset();
+        show('success', "Thanks — you're on the founding list. I'll email you personally with next steps. No payment has been taken.");
+      } else {
+        show('error', "Sorry, that didn't go through. Please try again, or email upendra@backupstores.com directly.");
+      }
+    })
+    .catch(function(){
+      show('error', "Sorry, that didn't go through. Please check your connection and try again, or email upendra@backupstores.com directly.");
+    })
+    .finally(function(){
+      btn.disabled = false;
+      btn.textContent = label;
+    });
+  });
+})();
+</script>
+</body>
+</html>
