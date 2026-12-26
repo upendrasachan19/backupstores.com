@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BackupStores — Flat-rate Shopify store backups + bulk &amp; AI-edit change alerts</title>
-<meta name="description" content="Flat-rate Shopify store backups at $19/mo with unlimited orders, plus change alerts for bulk CSV, app, and AI edits. Early access: the first 10 founding merchants lock in $12/mo.">
+<meta name="description" content="Know what changed in your Shopify store and recover from mistakes. BackupStores is building daily store backups and bulk-change alerts at flat monthly prices. Reserve early access — no payment today.">
 <meta name="theme-color" content="#0f172a">
 <meta property="og:title" content="BackupStores — Flat-rate Shopify store backups">
-<meta property="og:description" content="One flat price, unlimited orders. Daily backups plus alerts when bulk or AI edits change your store. Founding merchants lock in $12/mo.">
+<meta property="og:description" content="Daily store backups and bulk-change alerts at flat monthly prices. Founding merchants lock in $12/mo for Backup + Change Audit. No payment today.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://backupstores.com/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f172a'/%3E%3Cpath d='M9 8h14v4H9zM9 14h14v4H9zM9 20h14v4H9z' fill='%2310b981'/%3E%3Ccircle cx='20' cy='10' r='1.2' fill='%230f172a'/%3E%3Ccircle cx='20' cy='16' r='1.2' fill='%230f172a'/%3E%3Ccircle cx='20' cy='22' r='1.2' fill='%230f172a'/%3E%3C/svg%3E">
@@ -70,6 +70,15 @@
   .chg .m{color:#c2410c; font-weight:700}
   .ok .m{color:var(--emerald-600); font-weight:700}
   .panel-foot{padding:10px 14px; background:var(--slate-50); border-top:1px solid var(--slate-200); color:var(--slate-500); font-size:.78rem}
+  .flow{display:flex; flex-wrap:wrap; align-items:center; gap:6px; padding:10px 14px; border-top:1px solid var(--slate-200); background:#fff; font-size:.78rem; font-weight:650; color:var(--slate-800)}
+  .flow span.s{background:var(--emerald-50); border:1px solid var(--emerald-100); color:var(--emerald-700); border-radius:6px; padding:3px 8px}
+  .flow span.a{color:var(--slate-500)}
+  .flow-line{margin:22px 0 0; padding:12px 16px; border:1px solid var(--emerald-100); background:var(--emerald-50); border-radius:10px; color:var(--slate-800); font-size:.95rem}
+  .flow-line strong{color:var(--emerald-700)}
+
+  /* Founder note */
+  .founder{max-width:720px; margin:0 auto; text-align:center}
+  .founder p{color:var(--slate-700); font-size:1.02rem; margin:0}
 
   /* Sections */
   section{padding:64px 0}
@@ -116,6 +125,9 @@
   .founding .big span{color:#6ee7b7}
   .founding ul{padding-left:18px; margin:10px 0 0; color:#cbd5e1}
   .founding li{margin:6px 0}
+  .founding .form-card h3 { color: var(--slate-900); }
+  .founding .form-card p.direct { color: var(--slate-600); }
+  .founding .form-card a { color: var(--emerald-700); }
   @media (max-width:860px){ .founding{grid-template-columns:1fr; padding:24px} }
 
   /* Form */
@@ -151,7 +163,7 @@
       <a class="link" href="#how">How it works</a>
       <a class="link" href="#pricing">Pricing</a>
       <a class="link" href="#founding">Founding offer</a>
-      <a class="btn btn-primary" href="#founding">Claim Founding Spot</a>
+      <a class="btn btn-primary" href="#founding">Reserve early access</a>
     </nav>
   </div>
 </header>
@@ -161,15 +173,15 @@
     <div class="wrap hero-grid">
       <div>
         <span class="eyebrow">Early access · Founding Merchant offer</span>
-        <h1>Flat-rate Shopify store backups.<br><span class="accent">Bulk &amp; AI-edit change alerts.</span></h1>
-        <p class="lead">One flat <strong>$19/mo with unlimited orders</strong>, instead of backup bills that climb toward $99/mo as your order volume grows. And when a bulk CSV import, an app script, or an AI editing tool quietly changes your products or theme, you get a diff and an alert instead of finding out weeks later.</p>
+        <h1>Know what changed in your Shopify store. <span class="accent">Recover from mistakes.</span></h1>
+        <p class="lead">A bad CSV import, app update, or AI edit shouldn't cost you hours of manual recovery. BackupStores is building automated daily store backups and bulk-change alerts at predictable flat monthly prices — regardless of your order volume.</p>
         <div class="hero-cta">
-          <a class="btn btn-primary" href="#founding">Claim Founding Spot — $12/mo</a>
+          <a class="btn btn-primary" href="#founding">Reserve early access — no payment today</a>
           <a class="btn btn-ghost" href="#compare">See the comparison</a>
         </div>
-        <p class="hero-note">Pre-launch. The first 10 stores lock in founding pricing, 100% refundable if we're not live within 30 days.</p>
+        <p class="hero-note">Pre-launch. No payment today. The first 10 stores can lock in founding pricing on Backup + Change Audit.</p>
       </div>
-      <div class="panel" role="img" aria-label="Illustration of a change alert showing products modified by a bulk CSV import">
+      <div class="panel" role="img" aria-label="Illustration: a bad CSV import changes Linen Shirt from $48.00 to $4.80; the flow is bad import detected, before/after diff, then restore from daily snapshot or roll back the affected products">
         <div class="panel-head"><span>Change alert · example</span><span class="tag">Bulk CSV import</span></div>
         <div class="panel-body">
           <div class="row chg"><span class="m">~</span><span>Linen Shirt — price <span class="k">$48.00 → $4.80</span></span><span class="k">product</span></div>
@@ -178,7 +190,8 @@
           <div class="row chg"><span class="m">~</span><span>theme.liquid — <span class="k">custom snippet overwritten</span></span><span class="k">theme</span></div>
           <div class="row ok"><span class="m">✓</span><span>Daily snapshot <span class="k">02:00 UTC · complete</span></span><span class="k">backup</span></div>
         </div>
-        <div class="panel-foot">Illustration only. Restore to the snapshot taken before the change.</div>
+        <div class="flow" aria-hidden="true"><span class="s">Bad import detected</span><span class="a">→</span><span class="s">Before/after diff</span><span class="a">→</span><span class="s">Restore from daily snapshot or roll back the affected products</span></div>
+        <div class="panel-foot">Illustration only. Change alerts and diffs are part of Backup + Change Audit.</div>
       </div>
     </div>
   </section>
@@ -187,13 +200,14 @@
     <div class="wrap">
       <div class="section-head">
         <span class="eyebrow">How it works</span>
-        <h2>Backups you can trust, and a heads-up when something changes your store</h2>
+        <h2>From a bad edit to recovered, in three steps</h2>
       </div>
       <div class="steps">
-        <div class="step"><div class="num">1</div><h3>Daily automated snapshots</h3><p>Products, variants, themes, collections, metafields, pages and blogs are snapshotted every day, at the same flat price no matter how many orders you take.</p></div>
-        <div class="step"><div class="num">2</div><h3>Change diffs &amp; alerts</h3><p>When a bulk CSV import, an app, or an AI tool edits a lot of your catalog or theme at once, you get a before/after diff and an alert.</p></div>
-        <div class="step"><div class="num">3</div><h3>One-click restore</h3><p>Roll a product, a theme, or a whole bulk change back to an earlier snapshot. Export your backups whenever you want.</p></div>
+        <div class="step"><div class="num">1</div><h3>Bad import detected</h3><p>Products, variants, themes, collections, metafields, pages and blogs are snapshotted every day. On Backup + Change Audit, a bulk CSV import, app, or AI tool that edits a lot of your catalog or theme at once triggers an alert.</p></div>
+        <div class="step"><div class="num">2</div><h3>Before/after diff</h3><p>See exactly what changed: which products, prices, statuses, collections or theme files, and what they looked like before.</p></div>
+        <div class="step"><div class="num">3</div><h3>Restore or roll back</h3><p>Restore from the daily snapshot taken before the change, or roll back just the affected products.</p></div>
       </div>
+      <p class="flow-line"><strong>Recovery flow:</strong> Bad import detected → Before/after diff → Restore from daily snapshot or roll back the affected products. <span class="muted">Change detection and diffs are part of Backup + Change Audit ($39/mo).</span></p>
     </div>
   </section>
 
@@ -210,7 +224,7 @@
             <tr><th scope="col">Feature</th><th scope="col" class="us">BackupStores</th><th scope="col">Order-tiered backup apps</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">Pricing</th><td class="us"><span class="yes">Flat $19/mo</span>, regardless of order volume</td><td class="no">Tiered by orders; can rise toward $99/mo as volume grows</td></tr>
+            <tr><th scope="row">Pricing</th><td class="us"><span class="yes">Flat monthly price</span> — your monthly order count doesn't bump you into higher tiers</td><td class="no">Tiered by monthly order count; can rise toward $99/mo as volume grows</td></tr>
             <tr><th scope="row">Daily automated snapshots</th><td class="us"><span class="yes">Yes</span> — products, themes, collections, metafields, pages</td><td>Yes, on most plans</td></tr>
             <tr><th scope="row">Real-time change diffs &amp; alerts for bulk / AI edits</th><td class="us"><span class="yes">Yes</span> — on Backup + Change Audit</td><td class="no">Typically not a core feature</td></tr>
             <tr><th scope="row">One-click restore</th><td class="us"><span class="yes">Yes</span></td><td>Yes</td></tr>
@@ -235,8 +249,8 @@
           <p class="who">For stores that want dependable daily backups.</p>
           <div class="price">$19<small>/mo</small></div>
           <ul>
-            <li>Unlimited orders</li>
-            <li>Daily automated backups of products, themes, collections, metafields, pages and blogs</li>
+            <li>Daily automated backups of products, themes, collections, metafields, pages, and blogs</li>
+            <li>Order volume never raises your price</li>
             <li>One-click restore</li>
             <li>Export your backups anytime</li>
           </ul>
@@ -247,7 +261,7 @@
           <div class="price">$39<small>/mo</small></div>
           <ul>
             <li>Everything in Flat Backup</li>
-            <li>Real-time diff alerts when bulk CSVs, apps, or AI tools change your catalog or theme</li>
+            <li>Real-time diff alerts when bulk CSVs, apps, or AI tools edit your catalog or theme</li>
             <li>Before/after diff and rollback of a bulk change</li>
           </ul>
         </div>
@@ -256,8 +270,7 @@
           <p class="who">For agencies and freelancers managing client stores.</p>
           <div class="price">$49<small>/mo</small></div>
           <ul>
-            <li>Up to 5 client stores</li>
-            <li>Backup + Change Audit on every store</li>
+            <li>Up to 5 client stores with Backup + Change Audit on every store</li>
             <li>One dashboard</li>
           </ul>
         </div>
@@ -267,21 +280,25 @@
         <div>
           <span class="eyebrow">Founding Merchant Offer · first 10 stores</span>
           <h2>Lock in founding pricing before launch</h2>
-          <div class="big"><span>$12/mo</span> <small style="font-size:1rem; font-weight:500; color:#94a3b8">or $99/year upfront</small></div>
+          <div class="big"><span>$12/mo</span> <small style="font-size:1rem; font-weight:500; color:#94a3b8">or $99/year</small></div>
           <ul>
+            <li>First 10 stores lock in <strong style="color:#fff">$12/mo</strong> (or <strong style="color:#fff">$99/year</strong>) for the <strong style="color:#fff">$39/mo Backup + Change Audit</strong> plan once live.</li>
             <li>Founding price stays locked for as long as you stay subscribed.</li>
-            <li><strong style="color:#fff">100% refundable</strong> if BackupStores is not live within 30 days.</li>
+            <li><strong style="color:#fff">No payment today.</strong> Billing starts only after launch, through Shopify Billing.</li>
             <li>A direct say in what gets built first.</li>
-            <li>No payment is taken through this form. I'll reply personally with next steps.</li>
           </ul>
         </div>
         <div class="form-card">
-          <h3>Claim your founding spot</h3>
+          <h3>Reserve early access</h3>
           <form id="lead-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
             <input type="hidden" name="access_key" value="0933e75f-8a9f-47cd-b9a8-b2b63cfeb387">
             <input type="hidden" name="subject" value="New Founding Merchant lead — BackupStores.com">
             <input type="hidden" name="from_name" value="BackupStores.com">
             <input type="checkbox" name="botcheck" class="hp" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <input type="hidden" name="utm_source" id="utm_source" value="">
+            <input type="hidden" name="utm_medium" id="utm_medium" value="">
+            <input type="hidden" name="utm_campaign" id="utm_campaign" value="">
+            <input type="hidden" name="referrer_url" id="referrer_url" value="">
 
             <div class="field">
               <label for="email">Work email</label>
@@ -294,13 +311,14 @@
             <div class="field">
               <label for="main_pain">What's the main pain?</label>
               <select id="main_pain" name="main_pain">
+                <option value="" selected>Select your biggest pain (optional)…</option>
                 <option>Backup pricing jumping with order volume</option>
                 <option>Bulk CSV, app, or AI edits breaking products or themes</option>
                 <option>Managing backups across multiple client stores</option>
                 <option>Other / just exploring</option>
               </select>
             </div>
-            <button class="btn btn-primary btn-block" type="submit" id="submit-btn">Claim Founding Merchant Spot ($12/mo)</button>
+            <button class="btn btn-primary btn-block" type="submit" id="submit-btn">Reserve early access — no payment today</button>
             <p class="direct">Prefer email? Write directly to <a href="mailto:upendra@backupstores.com">upendra@backupstores.com</a></p>
             <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
           </form>
@@ -316,10 +334,17 @@
         <h2>Built to be easy to leave</h2>
       </div>
       <div class="trust">
-        <div><h3>Scoped access</h3><p>Only the Shopify permissions needed to read and restore your store data. The install screen will list every one.</p></div>
-        <div><h3>Encrypted storage</h3><p>Backups are stored encrypted.</p></div>
-        <div><h3>Your data, exportable</h3><p>Uninstall anytime and export your backups before you go.</p></div>
+        <div><h3>Scoped Shopify permissions</h3><p>Planned: the app will ask only for the permissions needed to read and restore your store data, and the install screen will list every one.</p></div>
+        <div><h3>Encrypted at rest (planned)</h3><p>Planned architecture: backups will be stored encrypted at rest.</p></div>
+        <div><h3>Exportable anytime</h3><p>Planned: uninstall anytime and export your backups before you go.</p></div>
       </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap founder">
+      <span class="eyebrow">From the founder</span>
+      <p>Built by Upendra Sachan — solo developer building a calmer, predictable backup and change-audit tool for Shopify merchants and agencies. Email me directly anytime at <a href="mailto:upendra@backupstores.com">upendra@backupstores.com</a>.</p>
     </div>
   </section>
 </main>
@@ -334,6 +359,15 @@
   var btn = document.getElementById('submit-btn');
   var status = document.getElementById('form-status');
   var label = btn.textContent;
+
+  function fillAttribution(){
+    var params = new URLSearchParams(window.location.search);
+    ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function(k){
+      document.getElementById(k).value = params.get(k) || '';
+    });
+    document.getElementById('referrer_url').value = document.referrer || '';
+  }
+  fillAttribution();
 
   function show(kind, msg){
     status.className = 'form-status ' + kind;
@@ -358,6 +392,7 @@
     .then(function(r){
       if (r.ok && r.body && r.body.success) {
         form.reset();
+        fillAttribution();
         show('success', "Thanks — you're on the founding list. I'll email you personally with next steps. No payment has been taken.");
       } else {
         show('error', "Sorry, that didn't go through. Please try again, or email upendra@backupstores.com directly.");
