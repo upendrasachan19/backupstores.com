@@ -3,410 +3,1001 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BackupStores — Flat-rate Shopify store backups + bulk &amp; AI-edit change alerts</title>
-<meta name="description" content="Know what changed in your Shopify store and recover from mistakes. BackupStores is building daily store backups and bulk-change alerts at flat monthly prices. Reserve early access — no payment today.">
-<meta name="theme-color" content="#0f172a">
-<meta property="og:title" content="BackupStores — Flat-rate Shopify store backups">
-<meta property="og:description" content="Daily store backups and bulk-change alerts at flat monthly prices. Founding merchants lock in $12/mo for Backup + Change Audit. No payment today.">
+<title>BackupStores — Shopify store backups &amp; one-click change recovery</title>
+<meta name="description" content="Know what changed in your Shopify store and recover in one click. Daily full-store backups and bulk-change alerts at a flat monthly price regardless of order volume.">
+<meta name="theme-color" content="#fafaf9">
+<meta property="og:title" content="BackupStores — Shopify store backups &amp; change recovery">
+<meta property="og:description" content="Catch bad CSV imports, app updates, and AI edits before they cost sales. Flat monthly pricing regardless of order volume.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://backupstores.com/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f172a'/%3E%3Cpath d='M9 8h14v4H9zM9 14h14v4H9zM9 20h14v4H9z' fill='%2310b981'/%3E%3Ccircle cx='20' cy='10' r='1.2' fill='%230f172a'/%3E%3Ccircle cx='20' cy='16' r='1.2' fill='%230f172a'/%3E%3Ccircle cx='20' cy='22' r='1.2' fill='%230f172a'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Cpath d='M8 11.5L16 7l8 4.5-8 4.5-8-4.5z' fill='%2310b981'/%3E%3Cpath d='M8 16.5l8 4.5 8-4.5' fill='none' stroke='%23e2e8f0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M8 21.5l8 4.5 8-4.5' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --slate-900:#0f172a; --slate-800:#1e293b; --slate-700:#334155; --slate-600:#475569;
-    --slate-500:#64748b; --slate-300:#cbd5e1; --slate-200:#e2e8f0; --slate-100:#f1f5f9; --slate-50:#f8fafc;
-    --emerald-700:#047857; --emerald-600:#059669; --emerald-500:#10b981; --emerald-100:#d1fae5; --emerald-50:#ecfdf5;
-    --radius:12px;
+  :root {
+    --bg: #fafaf9;
+    --surface: #ffffff;
+    --surface-subtle: #f5f5f4;
+    --ink: #0f172a;
+    --ink-2: #334155;
+    --ink-3: #475569;
+    --ink-muted: #64748b;
+    --border: rgba(15, 23, 42, 0.08);
+    --border-strong: rgba(15, 23, 42, 0.14);
+    --accent: #059669;
+    --accent-dark: #065f46;
+    --accent-soft: #ecfdf5;
+    --accent-border: rgba(5, 150, 105, 0.22);
+    --red: #dc2626;
+    --red-bg: #fef2f2;
+    --red-border: rgba(220, 38, 38, 0.18);
+    --green: #16a34a;
+    --green-bg: #f0fdf4;
+    --green-border: rgba(22, 163, 74, 0.22);
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow-md: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 32px -12px rgba(15, 23, 42, 0.08);
+    --shadow-lg: 0 2px 4px rgba(15, 23, 42, 0.04), 0 24px 48px -18px rgba(15, 23, 42, 0.14);
+    --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 18px;
   }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
-  body{margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:var(--slate-800); background:#fff; line-height:1.6; font-size:16px}
-  a{color:var(--emerald-700)}
-  .wrap{max-width:1080px; margin:0 auto; padding:0 20px}
-  h1,h2,h3{color:var(--slate-900); line-height:1.2; letter-spacing:-0.02em; margin:0 0 12px}
-  h1{font-size:clamp(2rem,5vw,3.1rem); font-weight:800}
-  h2{font-size:clamp(1.5rem,3.2vw,2.1rem); font-weight:750}
-  h3{font-size:1.1rem; font-weight:700}
-  p{margin:0 0 14px}
-  .muted{color:var(--slate-600)}
-  .eyebrow{display:inline-block; font-size:.78rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--emerald-700); background:var(--emerald-50); border:1px solid var(--emerald-100); padding:4px 10px; border-radius:999px; margin-bottom:16px}
-  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; font-weight:650; font-size:.95rem; padding:11px 18px; border-radius:9px; text-decoration:none; border:1px solid transparent; cursor:pointer; transition:background .15s,border-color .15s}
-  .btn-primary{background:var(--emerald-700); color:#fff}
-  .btn-primary:hover{background:#065f46}
-  .btn-primary[disabled]{opacity:.65; cursor:progress}
-  .btn-ghost{background:#fff; color:var(--slate-800); border-color:var(--slate-300)}
-  .btn-ghost:hover{border-color:var(--slate-500)}
-  .btn-block{width:100%}
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    color: var(--ink-2);
+    background: var(--bg);
+    line-height: 1.6;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  a { color: var(--accent-dark); text-decoration: none; }
+  button, input, select { font-family: inherit; }
+
+  .wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  h1, h2, h3, h4 {
+    color: var(--ink);
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+    margin: 0;
+  }
+
+  .mono { font-family: var(--font-mono); }
 
   /* Header */
-  header{position:sticky; top:0; z-index:10; background:rgba(255,255,255,.92); backdrop-filter:saturate(180%) blur(8px); border-bottom:1px solid var(--slate-200)}
-  .nav{display:flex; align-items:center; justify-content:space-between; height:64px; gap:16px}
-  .brand{display:flex; align-items:center; gap:10px; font-weight:800; font-size:1.1rem; color:var(--slate-900); text-decoration:none; letter-spacing:-0.02em}
-  .brand svg{display:block}
-  .nav-links{display:flex; align-items:center; gap:22px}
-  .nav-links a.link{color:var(--slate-600); text-decoration:none; font-size:.93rem; font-weight:550}
-  .nav-links a.link:hover{color:var(--slate-900)}
-  .nav .btn{padding:8px 14px; font-size:.9rem}
-  @media (max-width:720px){ .nav-links a.link{display:none} }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(250, 250, 249, 0.86);
+    backdrop-filter: saturate(180%) blur(12px);
+    -webkit-backdrop-filter: saturate(180%) blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 62px;
+    gap: 16px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 1.02rem;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+  .brand svg { display: block; flex-shrink: 0; }
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .nav-link {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--ink-3);
+    transition: color 0.15s;
+  }
+  .nav-link:hover { color: var(--ink); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 0.93rem;
+    padding: 11px 18px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background 0.16s, border-color 0.16s, transform 0.12s, box-shadow 0.16s;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-dark {
+    background: var(--ink);
+    color: #ffffff;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.18);
+  }
+  .btn-dark:hover { background: #1e293b; }
+  .btn-accent {
+    background: var(--accent);
+    color: #ffffff;
+    box-shadow: 0 1px 2px rgba(5, 150, 105, 0.25);
+  }
+  .btn-accent:hover { background: var(--accent-dark); }
+  .btn-accent[disabled] { opacity: 0.65; cursor: progress; }
+  .btn-quiet {
+    background: transparent;
+    color: var(--ink-2);
+    padding: 11px 14px;
+  }
+  .btn-quiet:hover { color: var(--ink); background: rgba(15, 23, 42, 0.04); }
+  .btn-sm { padding: 8px 14px; font-size: 0.86rem; border-radius: 8px; }
+  .btn-block { width: 100%; }
 
   /* Hero */
-  .hero{padding:72px 0 56px; background:linear-gradient(#fff, var(--slate-50)); border-bottom:1px solid var(--slate-200)}
-  .hero-grid{display:grid; grid-template-columns:1.15fr .85fr; gap:48px; align-items:center}
-  .hero p.lead{font-size:1.15rem; color:var(--slate-600); max-width:36em}
-  .hero-cta{display:flex; flex-wrap:wrap; gap:12px; margin-top:24px}
-  .hero-note{margin-top:14px; font-size:.88rem; color:var(--slate-500)}
-  .accent{color:var(--emerald-700)}
-  @media (max-width:860px){ .hero{padding:48px 0 40px} .hero-grid{grid-template-columns:1fr; gap:32px} }
+  .hero {
+    padding: 36px 0 68px;
+    position: relative;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 460px;
+    background: radial-gradient(60% 60% at 50% 0%, rgba(5, 150, 105, 0.06) 0%, rgba(250, 250, 249, 0) 100%);
+    pointer-events: none;
+  }
+  .hero-copy {
+    position: relative;
+    text-align: center;
+    max-width: 840px;
+    margin: 0 auto 30px;
+  }
+  .cohort-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent-dark);
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-sm);
+    padding: 5px 12px 5px 10px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+  }
+  .cohort-badge .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.16);
+  }
+  .hero h1 {
+    font-size: clamp(2.05rem, 4.1vw, 3.15rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.07;
+    margin-bottom: 16px;
+  }
+  .hero h1 .hl { color: var(--accent-dark); }
+  .hero-sub {
+    font-size: clamp(0.98rem, 1.4vw, 1.08rem);
+    color: var(--ink-3);
+    max-width: 650px;
+    margin: 0 auto 22px;
+    line-height: 1.58;
+  }
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
 
-  /* Mock diff panel */
-  .panel{background:#fff; border:1px solid var(--slate-200); border-radius:var(--radius); box-shadow:0 10px 30px -18px rgba(15,23,42,.35); overflow:hidden; font-size:.86rem}
-  .panel-head{display:flex; justify-content:space-between; align-items:center; padding:10px 14px; background:var(--slate-900); color:#e2e8f0; font-weight:600}
-  .panel-head .tag{font-size:.72rem; font-weight:700; color:#6ee7b7; border:1px solid #065f46; padding:2px 8px; border-radius:999px}
-  .panel-body{padding:6px 0; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-  .row{display:grid; grid-template-columns:22px 1fr auto; gap:8px; padding:7px 14px; border-bottom:1px solid var(--slate-100); color:var(--slate-700)}
-  .row:last-child{border-bottom:0}
-  .row .k{color:var(--slate-500)}
-  .chg{background:#fff7ed}
-  .chg .m{color:#c2410c; font-weight:700}
-  .ok .m{color:var(--emerald-600); font-weight:700}
-  .panel-foot{padding:10px 14px; background:var(--slate-50); border-top:1px solid var(--slate-200); color:var(--slate-500); font-size:.78rem}
-  .flow{display:flex; flex-wrap:wrap; align-items:center; gap:6px; padding:10px 14px; border-top:1px solid var(--slate-200); background:#fff; font-size:.78rem; font-weight:650; color:var(--slate-800)}
-  .flow span.s{background:var(--emerald-50); border:1px solid var(--emerald-100); color:var(--emerald-700); border-radius:6px; padding:3px 8px}
-  .flow span.a{color:var(--slate-500)}
-  .flow-line{margin:22px 0 0; padding:12px 16px; border:1px solid var(--emerald-100); background:var(--emerald-50); border-radius:10px; color:var(--slate-800); font-size:.95rem}
-  .flow-line strong{color:var(--emerald-700)}
+  /* Interactive App Window */
+  .app-window {
+    position: relative;
+    max-width: 960px;
+    margin: 0 auto;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+  }
+  .app-chrome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 16px;
+    background: #f8fafc;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .chrome-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  .traffic {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .traffic span {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+  }
+  .store-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 4px 10px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .store-pill .s-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+  .chrome-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .snap-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--ink-3);
+  }
+  .snap-meta svg { color: var(--accent); flex-shrink: 0; }
+  .alert-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--red-bg);
+    color: var(--red);
+    border: 1px solid var(--red-border);
+    transition: all 0.25s ease;
+  }
+  .alert-pill .a-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: currentColor;
+  }
+  .app-window.is-restored .alert-pill {
+    background: var(--green-bg);
+    color: var(--green);
+    border-color: var(--green-border);
+  }
 
-  /* Founder note */
-  .founder{max-width:720px; margin:0 auto; text-align:center}
-  .founder p{color:var(--slate-700); font-size:1.02rem; margin:0}
+  .incident-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 15px 20px;
+    background: #fffafa;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.25s ease;
+    flex-wrap: wrap;
+  }
+  .app-window.is-restored .incident-bar {
+    background: #f4fdf7;
+  }
+  .incident-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .incident-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-weight: 700;
+    font-size: 0.96rem;
+    color: var(--ink);
+  }
+  .src-tag {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: rgba(15, 23, 42, 0.06);
+    color: var(--ink-2);
+  }
+  .incident-sub {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--ink-muted);
+  }
+  .restore-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 9px 15px;
+    border-radius: 9px;
+    border: 1px solid transparent;
+    background: var(--accent);
+    color: #ffffff;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(5, 150, 105, 0.24);
+    transition: all 0.18s ease;
+  }
+  .restore-btn:hover { background: var(--accent-dark); }
+  .app-window.is-restored .restore-btn {
+    background: var(--surface);
+    color: var(--ink-2);
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-sm);
+  }
+  .app-window.is-restored .restore-btn:hover {
+    background: var(--surface-subtle);
+    color: var(--ink);
+  }
+
+  /* Diff Table */
+  .diff-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.87rem;
+  }
+  .diff-table th {
+    text-align: left;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+    padding: 10px 20px;
+    background: #fcfcfb;
+    border-bottom: 1px solid var(--border);
+  }
+  .diff-table td {
+    padding: 13px 20px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  .diff-table tr:last-child td { border-bottom: 0; }
+  .prod-name {
+    font-weight: 600;
+    color: var(--ink);
+    display: block;
+  }
+  .prod-field {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--ink-muted);
+  }
+  .val-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 3px 9px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  .val-before {
+    background: var(--surface-subtle);
+    color: var(--ink-2);
+    border: 1px solid var(--border);
+  }
+  .val-after-bad {
+    background: var(--red-bg);
+    color: var(--red);
+    border: 1px solid var(--red-border);
+  }
+  .val-after-ok {
+    background: var(--green-bg);
+    color: var(--green);
+    border: 1px solid var(--green-border);
+  }
+  .diff-arrow {
+    color: var(--ink-muted);
+    margin: 0 8px;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+  }
+  .state-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .state-bad {
+    background: var(--red-bg);
+    color: var(--red);
+  }
+  .state-ok {
+    background: var(--green-bg);
+    color: var(--green);
+  }
+  .diff-cell-restored { display: none; }
+  .app-window.is-restored .diff-cell-broken { display: none; }
+  .app-window.is-restored .diff-cell-restored { display: inline-flex; }
+
+  .app-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 20px;
+    background: #fcfcfb;
+    border-top: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+    flex-wrap: wrap;
+  }
+  .app-foot strong { color: var(--ink-2); font-weight: 600; }
 
   /* Sections */
-  section{padding:64px 0}
-  .section-head{max-width:680px; margin-bottom:32px}
-  .section-head p{color:var(--slate-600); font-size:1.05rem}
-  .alt{background:var(--slate-50); border-top:1px solid var(--slate-200); border-bottom:1px solid var(--slate-200)}
-
-  /* Steps */
-  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:20px}
-  .step{background:#fff; border:1px solid var(--slate-200); border-radius:var(--radius); padding:22px}
-  .step .num{display:inline-flex; width:30px; height:30px; align-items:center; justify-content:center; border-radius:8px; background:var(--emerald-50); color:var(--emerald-700); font-weight:800; margin-bottom:12px; border:1px solid var(--emerald-100)}
-  .step p{color:var(--slate-600); margin:0; font-size:.95rem}
-  @media (max-width:800px){ .steps{grid-template-columns:1fr} }
-
-  /* Comparison table */
-  .table-wrap{overflow-x:auto; border:1px solid var(--slate-200); border-radius:var(--radius); background:#fff}
-  table{width:100%; border-collapse:collapse; min-width:620px; font-size:.95rem}
-  th,td{text-align:left; padding:14px 16px; border-bottom:1px solid var(--slate-200); vertical-align:top}
-  thead th{background:var(--slate-50); color:var(--slate-900); font-size:.9rem}
-  thead th.us{background:var(--emerald-50); color:var(--emerald-700)}
-  tbody th{font-weight:600; color:var(--slate-800); width:30%}
-  tbody tr:last-child th, tbody tr:last-child td{border-bottom:0}
-  td.us{background:#f6fefb}
-  .yes{color:var(--emerald-700); font-weight:700}
-  .no{color:var(--slate-500)}
-  .fine{margin-top:12px; font-size:.82rem; color:var(--slate-500)}
-
-  /* Pricing */
-  .plans{display:grid; grid-template-columns:repeat(3,1fr); gap:20px; align-items:stretch}
-  .plan{background:#fff; border:1px solid var(--slate-200); border-radius:var(--radius); padding:24px; display:flex; flex-direction:column}
-  .plan .price{font-size:2.1rem; font-weight:800; color:var(--slate-900); letter-spacing:-0.02em}
-  .plan .price small{font-size:.95rem; font-weight:550; color:var(--slate-500); letter-spacing:0}
-  .plan ul{list-style:none; padding:0; margin:14px 0 0; color:var(--slate-700); font-size:.94rem}
-  .plan li{padding:6px 0 6px 26px; position:relative}
-  .plan li::before{content:""; position:absolute; left:0; top:12px; width:14px; height:8px; border-left:2px solid var(--emerald-600); border-bottom:2px solid var(--emerald-600); transform:rotate(-45deg)}
-  .plan .who{color:var(--slate-500); font-size:.88rem; margin:0}
-  @media (max-width:860px){ .plans{grid-template-columns:1fr} }
-
-  .founding{margin-top:28px; display:grid; grid-template-columns:1.1fr .9fr; gap:28px; background:var(--slate-900); color:#e2e8f0; border-radius:16px; padding:32px}
-  .founding h2,.founding h3{color:#fff}
-  .founding .eyebrow{background:rgba(16,185,129,.12); border-color:rgba(16,185,129,.35); color:#6ee7b7}
-  .founding p{color:#cbd5e1}
-  .founding .big{font-size:2.4rem; font-weight:800; color:#fff; letter-spacing:-0.02em}
-  .founding .big span{color:#6ee7b7}
-  .founding ul{padding-left:18px; margin:10px 0 0; color:#cbd5e1}
-  .founding li{margin:6px 0}
-  .founding .form-card h3 { color: var(--slate-900); }
-  .founding .form-card p.direct { color: var(--slate-600); }
-  .founding .form-card a { color: var(--emerald-700); }
-  @media (max-width:860px){ .founding{grid-template-columns:1fr; padding:24px} }
-
-  /* Form */
-  .form-card{background:#fff; color:var(--slate-800); border-radius:12px; padding:22px; border:1px solid var(--slate-200)}
-  label{display:block; font-weight:600; font-size:.88rem; color:var(--slate-800); margin:0 0 6px}
-  .field{margin-bottom:14px}
-  input[type=email], input[type=text], select{width:100%; font:inherit; font-size:.95rem; padding:10px 12px; border:1px solid var(--slate-300); border-radius:8px; background:#fff; color:var(--slate-900)}
-  input:focus, select:focus{outline:2px solid var(--emerald-500); outline-offset:1px; border-color:var(--emerald-500)}
-  .form-status{margin-top:12px; font-size:.92rem; padding:10px 12px; border-radius:8px; display:none}
-  .form-status.success{display:block; background:var(--emerald-50); color:#065f46; border:1px solid var(--emerald-100)}
-  .form-status.error{display:block; background:#fef2f2; color:#991b1b; border:1px solid #fecaca}
-  .direct{margin:12px 0 0; font-size:.88rem; color:var(--slate-600); text-align:center}
-  .hp{position:absolute; left:-9999px; opacity:0}
-
-  /* Trust */
-  .trust{display:grid; grid-template-columns:repeat(3,1fr); gap:20px}
-  .trust div{border-left:3px solid var(--emerald-500); padding-left:14px}
-  .trust p{margin:0; color:var(--slate-600); font-size:.94rem}
-  @media (max-width:800px){ .trust{grid-template-columns:1fr} }
-
-  footer{padding:32px 0; border-top:1px solid var(--slate-200); color:var(--slate-500); font-size:.88rem; text-align:center}
-  footer a{color:var(--slate-600)}
-</style>
-</head>
-<body>
-<header>
-  <div class="wrap nav">
-    <a class="brand" href="#top" aria-label="BackupStores home">
-      <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f172a"/><path d="M9 8h14v4H9zM9 14h14v4H9zM9 20h14v4H9z" fill="#10b981"/><circle cx="20" cy="10" r="1.2" fill="#0f172a"/><circle cx="20" cy="16" r="1.2" fill="#0f172a"/><circle cx="20" cy="22" r="1.2" fill="#0f172a"/></svg>
-      BackupStores
-    </a>
-    <nav class="nav-links" aria-label="Primary">
-      <a class="link" href="#how">How it works</a>
-      <a class="link" href="#pricing">Pricing</a>
-      <a class="link" href="#founding">Founding offer</a>
-      <a class="btn btn-primary" href="#founding">Reserve early access</a>
-    </nav>
-  </div>
-</header>
-
-<main id="top">
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <span class="eyebrow">Early access · Founding Merchant offer</span>
-        <h1>Know what changed in your Shopify store. <span class="accent">Recover from mistakes.</span></h1>
-        <p class="lead">A bad CSV import, app update, or AI edit shouldn't cost you hours of manual recovery. BackupStores is building automated daily store backups and bulk-change alerts at predictable flat monthly prices — regardless of your order volume.</p>
-        <div class="hero-cta">
-          <a class="btn btn-primary" href="#founding">Reserve early access — no payment today</a>
-          <a class="btn btn-ghost" href="#compare">See the comparison</a>
-        </div>
-        <p class="hero-note">Pre-launch. No payment today. The first 10 stores can lock in founding pricing on Backup + Change Audit.</p>
-      </div>
-      <div class="panel" role="img" aria-label="Illustration: a bad CSV import changes Linen Shirt from $48.00 to $4.80; the flow is bad import detected, before/after diff, then restore from daily snapshot or roll back the affected products">
-        <div class="panel-head"><span>Change alert · example</span><span class="tag">Bulk CSV import</span></div>
-        <div class="panel-body">
-          <div class="row chg"><span class="m">~</span><span>Linen Shirt — price <span class="k">$48.00 → $4.80</span></span><span class="k">product</span></div>
-          <div class="row chg"><span class="m">~</span><span>Indigo Kurta — status <span class="k">active → draft</span></span><span class="k">product</span></div>
-          <div class="row chg"><span class="m">−</span><span>Summer collection — <span class="k">12 products removed</span></span><span class="k">collection</span></div>
-          <div class="row chg"><span class="m">~</span><span>theme.liquid — <span class="k">custom snippet overwritten</span></span><span class="k">theme</span></div>
-          <div class="row ok"><span class="m">✓</span><span>Daily snapshot <span class="k">02:00 UTC · complete</span></span><span class="k">backup</span></div>
-        </div>
-        <div class="flow" aria-hidden="true"><span class="s">Bad import detected</span><span class="a">→</span><span class="s">Before/after diff</span><span class="a">→</span><span class="s">Restore from daily snapshot or roll back the affected products</span></div>
-        <div class="panel-foot">Illustration only. Change alerts and diffs are part of Backup + Change Audit.</div>
-      </div>
-    </div>
-  </section>
-
-  <section id="how">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">How it works</span>
-        <h2>From a bad edit to recovered, in three steps</h2>
-      </div>
-      <div class="steps">
-        <div class="step"><div class="num">1</div><h3>Bad import detected</h3><p>Products, variants, themes, collections, metafields, pages and blogs are snapshotted every day. On Backup + Change Audit, a bulk CSV import, app, or AI tool that edits a lot of your catalog or theme at once triggers an alert.</p></div>
-        <div class="step"><div class="num">2</div><h3>Before/after diff</h3><p>See exactly what changed: which products, prices, statuses, collections or theme files, and what they looked like before.</p></div>
-        <div class="step"><div class="num">3</div><h3>Restore or roll back</h3><p>Restore from the daily snapshot taken before the change, or roll back just the affected products.</p></div>
-      </div>
-      <p class="flow-line"><strong>Recovery flow:</strong> Bad import detected → Before/after diff → Restore from daily snapshot or roll back the affected products. <span class="muted">Change detection and diffs are part of Backup + Change Audit ($39/mo).</span></p>
-    </div>
-  </section>
-
-  <section id="compare" class="alt">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">Comparison</span>
-        <h2>BackupStores vs. order-tiered backup apps</h2>
-        <p>Many popular backup apps price by order volume, so the bill grows as your store grows. BackupStores is built around a flat price and visibility into bulk changes.</p>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th scope="col">Feature</th><th scope="col" class="us">BackupStores</th><th scope="col">Order-tiered backup apps</th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">Pricing</th><td class="us"><span class="yes">Flat monthly price</span> — your monthly order count doesn't bump you into higher tiers</td><td class="no">Tiered by monthly order count; can rise toward $99/mo as volume grows</td></tr>
-            <tr><th scope="row">Daily automated snapshots</th><td class="us"><span class="yes">Yes</span> — products, themes, collections, metafields, pages</td><td>Yes, on most plans</td></tr>
-            <tr><th scope="row">Real-time change diffs &amp; alerts for bulk / AI edits</th><td class="us"><span class="yes">Yes</span> — on Backup + Change Audit</td><td class="no">Typically not a core feature</td></tr>
-            <tr><th scope="row">One-click restore</th><td class="us"><span class="yes">Yes</span></td><td>Yes</td></tr>
-            <tr><th scope="row">Agency pricing</th><td class="us"><span class="yes">$49/mo</span> flat for up to 5 client stores</td><td class="no">Usually billed per store, per order tier</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="fine">BackupStores is in early access and not yet on the Shopify App Store. Features listed describe what founding merchants are signing up for. Comparison describes the common order-tiered pricing model, not any single app.</p>
-    </div>
-  </section>
-
-  <section id="pricing">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">Pricing</span>
-        <h2>Simple, flat plans</h2>
-        <p>Planned launch pricing. Your order count never changes it.</p>
-      </div>
-      <div class="plans">
-        <div class="plan">
-          <h3>Flat Backup</h3>
-          <p class="who">For stores that want dependable daily backups.</p>
-          <div class="price">$19<small>/mo</small></div>
-          <ul>
-            <li>Daily automated backups of products, themes, collections, metafields, pages, and blogs</li>
-            <li>Order volume never raises your price</li>
-            <li>One-click restore</li>
-            <li>Export your backups anytime</li>
-          </ul>
-        </div>
-        <div class="plan">
-          <h3>Backup + Change Audit</h3>
-          <p class="who">For stores that edit in bulk or use AI tools.</p>
-          <div class="price">$39<small>/mo</small></div>
-          <ul>
-            <li>Everything in Flat Backup</li>
-            <li>Real-time diff alerts when bulk CSVs, apps, or AI tools edit your catalog or theme</li>
-            <li>Before/after diff and rollback of a bulk change</li>
-          </ul>
-        </div>
-        <div class="plan">
-          <h3>Agency</h3>
-          <p class="who">For agencies and freelancers managing client stores.</p>
-          <div class="price">$49<small>/mo</small></div>
-          <ul>
-            <li>Up to 5 client stores with Backup + Change Audit on every store</li>
-            <li>One dashboard</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="founding" id="founding">
-        <div>
-          <span class="eyebrow">Founding Merchant Offer · first 10 stores</span>
-          <h2>Lock in founding pricing before launch</h2>
-          <div class="big"><span>$12/mo</span> <small style="font-size:1rem; font-weight:500; color:#94a3b8">or $99/year</small></div>
-          <ul>
-            <li>First 10 stores lock in <strong style="color:#fff">$12/mo</strong> (or <strong style="color:#fff">$99/year</strong>) for the <strong style="color:#fff">$39/mo Backup + Change Audit</strong> plan once live.</li>
-            <li>Founding price stays locked for as long as you stay subscribed.</li>
-            <li><strong style="color:#fff">No payment today.</strong> Billing starts only after launch, through Shopify Billing.</li>
-            <li>A direct say in what gets built first.</li>
-          </ul>
-        </div>
-        <div class="form-card">
-          <h3>Reserve early access</h3>
-          <form id="lead-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
-            <input type="hidden" name="access_key" value="0933e75f-8a9f-47cd-b9a8-b2b63cfeb387">
-            <input type="hidden" name="subject" value="New Founding Merchant lead — BackupStores.com">
-            <input type="hidden" name="from_name" value="BackupStores.com">
-            <input type="checkbox" name="botcheck" class="hp" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
-            <input type="hidden" name="utm_source" id="utm_source" value="">
-            <input type="hidden" name="utm_medium" id="utm_medium" value="">
-            <input type="hidden" name="utm_campaign" id="utm_campaign" value="">
-            <input type="hidden" name="referrer_url" id="referrer_url" value="">
-
-            <div class="field">
-              <label for="email">Work email</label>
-              <input id="email" name="email" type="email" required autocomplete="email" placeholder="you@yourstore.com">
-            </div>
-            <div class="field">
-              <label for="store_url">Shopify store URL</label>
-              <input id="store_url" name="store_url" type="text" required placeholder="yourstore.com or yourstore.myshopify.com" autocomplete="url">
-            </div>
-            <div class="field">
-              <label for="main_pain">What's the main pain?</label>
-              <select id="main_pain" name="main_pain">
-                <option value="" selected>Select your biggest pain (optional)…</option>
-                <option>Backup pricing jumping with order volume</option>
-                <option>Bulk CSV, app, or AI edits breaking products or themes</option>
-                <option>Managing backups across multiple client stores</option>
-                <option>Other / just exploring</option>
-              </select>
-            </div>
-            <button class="btn btn-primary btn-block" type="submit" id="submit-btn">Reserve early access — no payment today</button>
-            <p class="direct">Prefer email? Write directly to <a href="mailto:upendra@backupstores.com">upendra@backupstores.com</a></p>
-            <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
-          </form>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="alt">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">Trust</span>
-        <h2>Built to be easy to leave</h2>
-      </div>
-      <div class="trust">
-        <div><h3>Scoped Shopify permissions</h3><p>Planned: the app will ask only for the permissions needed to read and restore your store data, and the install screen will list every one.</p></div>
-        <div><h3>Encrypted at rest (planned)</h3><p>Planned architecture: backups will be stored encrypted at rest.</p></div>
-        <div><h3>Exportable anytime</h3><p>Planned: uninstall anytime and export your backups before you go.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap founder">
-      <span class="eyebrow">From the founder</span>
-      <p>Built by Upendra Sachan — solo developer building a calmer, predictable backup and change-audit tool for Shopify merchants and agencies. Email me directly anytime at <a href="mailto:upendra@backupstores.com">upendra@backupstores.com</a>.</p>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap">Built by Upendra Sachan · <a href="mailto:upendra@backupstores.com">upendra@backupstores.com</a> · Independent tool, not affiliated with Shopify Inc.</div>
-</footer>
-
-<script>
-(function(){
-  var form = document.getElementById('lead-form');
-  var btn = document.getElementById('submit-btn');
-  var status = document.getElementById('form-status');
-  var label = btn.textContent;
-
-  function fillAttribution(){
-    var params = new URLSearchParams(window.location.search);
-    ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function(k){
-      document.getElementById(k).value = params.get(k) || '';
-    });
-    document.getElementById('referrer_url').value = document.referrer || '';
+  section.block {
+    padding: 80px 0;
   }
-  fillAttribution();
-
-  function show(kind, msg){
-    status.className = 'form-status ' + kind;
-    status.textContent = msg;
+  section.block.tight-top { padding-top: 24px; }
+  .section-intro {
+    max-width: 620px;
+    margin-bottom: 36px;
+  }
+  .section-intro h2 {
+    font-size: clamp(1.65rem, 3vw, 2.3rem);
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+  .section-intro p {
+    margin: 0;
+    color: var(--ink-3);
+    font-size: 1.02rem;
   }
 
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    if (!form.checkValidity()) { form.reportValidity(); return; }
-    btn.disabled = true;
-    btn.textContent = 'Sending…';
-    status.className = 'form-status';
-    status.textContent = '';
+  /* Bento Grid */
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 22px;
+  }
+  .card-wide { grid-column: span 12; }
+  .card-half { grid-column: span 6; }
+  .card h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .card .card-desc {
+    margin: 0;
+    font-size: 0.94rem;
+    color: var(--ink-3);
+    line-height: 1.55;
+  }
 
-    var data = Object.fromEntries(new FormData(form).entries());
-    fetch('https://api.web3forms.com/submit', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(data)
-    })
-    .then(function(res){ return res.json().then(function(j){ return { ok: res.ok, body: j }; }); })
-    .then(function(r){
-      if (r.ok && r.body && r.body.success) {
-        form.reset();
-        fillAttribution();
-        show('success', "Thanks — you're on the founding list. I'll email you personally with next steps. No payment has been taken.");
-      } else {
-        show('error', "Sorry, that didn't go through. Please try again, or email upendra@backupstores.com directly.");
-      }
-    })
-    .catch(function(){
-      show('error', "Sorry, that didn't go through. Please check your connection and try again, or email upendra@backupstores.com directly.");
-    })
-    .finally(function(){
-      btn.disabled = false;
-      btn.textContent = label;
-    });
-  });
-})();
-</script>
-</body>
-</html>
+  /* Interactive Pricing Slider Card */
+  .slider-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 32px;
+    align-items: center;
+  }
+  .slider-controls {
+    margin-top: 22px;
+  }
+  .slider-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .slider-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+  .orders-readout {
+    font-family: var(--font-mono);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .range-input {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    outline: none;
+    cursor: pointer;
+  }
+  .range-input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    background: var(--ink);
+    border: 3px solid #ffffff;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.28);
+    cursor: pointer;
+    transition: transform 0.12s;
+  }
+  .range-input::-webkit-slider-thumb:hover { transform: scale(1.08); }
+  .range-input::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    background: var(--ink);
+    border: 3px solid #ffffff;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.28);
+    cursor: pointer;
+  }
+  .range-ticks {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+  }
+  .plan-switch {
+    display: inline-flex;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 3px;
+    margin-top: 18px;
+  }
+  .plan-switch button {
+    border: 0;
+    background: transparent;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--ink-3);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .plan-switch button.active {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .calc-box {
+    background: #fafaf9;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .bar-group { display: flex; flex-direction: column; gap: 6px; }
+  .bar-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 0.86rem;
+  }
+  .bar-name { font-weight: 600; color: var(--ink); }
+  .bar-name.muted { font-weight: 500; color: var(--ink-3); }
+  .bar-price {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .bar-price.accent { color: var(--accent-dark); }
+  .bar-track {
+    height: 10px;
+    background: #e7e5e4;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .bar-fill.bs { background: var(--accent); }
+  .bar-fill.tiered { background: #94a3b8; }
+  .savings-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .savings-label {
+    font-size: 0.84rem;
+    color: var(--ink-3);
+    font-weight: 500;
+  }
+  .savings-value {
+    font-family: var(--font-mono);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--accent-dark);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+
+  /* Mini UI frames inside Bento cards */
+  .mini-ui {
+    background: #fafaf9;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+  .mini-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 14px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .mini-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--ink-2);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+  .mini-list {
+    list-style: none;
+    margin: 0;
+    padding: 6px 0;
+  }
+  .mini-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 14px;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.05);
+    font-size: 0.85rem;
+  }
+  .mini-row:last-child { border-bottom: 0; }
+  .mini-row-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink);
+    font-weight: 500;
+    min-width: 0;
+  }
+  .check-circle {
+    width: 18px;
+    height: 18px;
+    border-radius: 999px;
+    background: var(--green-bg);
+    border: 1px solid var(--green-border);
+    color: var(--green);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
+    flex-shrink: 0;
+  }
+  .mini-meta {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+  .store-domain {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--ink);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .ok-pill {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--accent-dark);
+    background: var(--accent-soft);
+    padding: 2px 7px;
+    border-radius: 5px;
+  }
+
+  /* Pricing Section */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+  }
+  .price-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  .price-card.featured {
+    border: 1.5px solid var(--accent);
+    box-shadow: 0 1px 2px rgba(5, 150, 105, 0.08), 0 16px 36px -16px rgba(5, 150, 105, 0.22);
+  }
+  .plan-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .plan-top h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .pop-tag {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--accent-dark);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .plan-desc {
+    font-size: 0.89rem;
+    color: var(--ink-3);
+    margin: 0 0 20px;
+    min-height: 2.6em;
+  }
+  .price-num {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    margin-bottom: 22px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .price-num .amt {
+    font-family: var(--font-mono);
+    font-size: 2.3rem;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+  }
+  .price-num .per {
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+  .feat-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    font-size: 0.9rem;
+    color: var(--ink-2);
+  }
+  .feat-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .feat-list svg {
+    color: var(--accent);
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+
+  /* Founding Early-Access Card */
+  .founding-shell {
+    margin-top: 28px;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-lg);
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    background: var(--surface);
+  }
+  .founding-offer {
+    background: var(--ink);
+    color: #e2e8f0;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .offer-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #34d399;
+    margin-bottom: 12px;
+  }
+  .founding-offer h2 {
+    color: #ffffff;
+    font-size: clamp(1.55rem, 2.5vw, 2rem);
+    font-weight: 800;
+    margin-bottom: 16px;
+  }
+  .founding-price-line {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+  }
+  .founding-price-line .big {
+    font-family: var(--font-mono);
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: #ffffff;
+    letter-spacing: -0.04em;
+  }
+  .founding-price-line .alt {
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    color: #94a3b8;
+  }
+  .founding-price-line .strike {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: #64748b;
+    text-decoration: line-through;
+  }
+  .offer-points {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 0.94rem;
+    color: #cbd5e1;
+  }
+  .offer-points li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .offer-points strong { color: #ffffff; font-weight: 600; }
+  .offer-points svg { color: #34d399; flex-shrink: 0; margin-top: 3px; }
+  .offer-foot {
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.85rem;
+    color: #94a3b8;
+  }
+
+  /* Form Panel — Explicit high-contrast dark text on white */
+  .founding-form {
+    background: #ffffff;
+    padding: 40px;
+    color: var(--ink);
+  }
+  .founding-form h3 {
+    color: #0f172a;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .founding-form .form-sub {
+    color: #475569;
+    font-size: 0.88rem;
+    margin: 0 0 22px;
+  }
+  .field { margin-bottom: 15px; }
+  .field label {
+    display: block;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #0f172a;
+    margin-bottom: 6px;
+  }
+  .field input,
+  .field select {
+    width: 100%;
